@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EMEA Startup Ecosystem Report · Vercel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --black: #000;
+    --white: #fff;
+    --g50:  #fafafa;
+    --g100: #f2f2f2;
+    --g200: #e8e8e8;
+    --g400: #999;
+    --g600: #555;
+    --g800: #222;
+    --font: 'DM Sans', sans-serif;
+    --mono: 'Geist Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--white);
+    color: var(--g800);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ─────────────────────────────────────────────── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--black);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem;
+    height: 48px;
+    border-bottom: 1px solid #1a1a1a;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; color: var(--white); font-weight: 600; font-size: 14px; text-decoration: none; }
+  .nav-logo svg { width: 20px; height: 20px; fill: var(--white); }
+  .nav-meta { color: var(--g400); font-size: 12px; font-family: var(--mono); letter-spacing: 0.04em; }
+  .nav-tag {
+    background: #1a1a1a; color: var(--g400);
+    font-size: 11px; font-family: var(--mono);
+    padding: 3px 10px; border-radius: 4px;
+    border: 1px solid #333;
+  }
+
+  /* ── LAYOUT ──────────────────────────────────────────── */
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 2rem; }
+
+  /* ── HERO ────────────────────────────────────────────── */
+  .hero {
+    padding: 80px 0 64px;
+    border-bottom: 1px solid var(--g200);
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px; color: var(--g400);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(48px, 7vw, 80px);
+    font-weight: 700; line-height: 1.0;
+    letter-spacing: -0.03em;
+    color: var(--black);
+  }
+  .hero-sub {
+    margin-top: 20px;
+    font-size: 17px; color: var(--g600);
+    font-weight: 300; max-width: 560px; line-height: 1.55;
+  }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+  .chip {
+    font-family: var(--mono); font-size: 11px;
+    padding: 5px 12px; border-radius: 100px;
+    border: 1px solid var(--g200); color: var(--g600);
+    background: var(--g50);
+  }
+
+  /* ── SECTION ─────────────────────────────────────────── */
+  .section { padding: 64px 0; border-bottom: 1px solid var(--g200); }
+  .section-header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 40px; }
+  .section-num {
+    font-family: var(--mono); font-size: 11px;
+    background: var(--black); color: var(--white);
+    padding: 4px 10px; border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .section-title { font-size: 22px; font-weight: 600; color: var(--black); letter-spacing: -0.02em; }
+
+  /* ── STAT GRID ───────────────────────────────────────── */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--g200);
+    border-radius: 8px; overflow: hidden;
+  }
+  .stat-cell {
+    padding: 28px 24px;
+    background: var(--black);
+    border-right: 1px solid #1f1f1f;
+  }
+  .stat-cell:last-child { border-right: none; }
+  .stat-value { font-size: 36px; font-weight: 700; color: var(--white); letter-spacing: -0.03em; line-height: 1.1; }
+  .stat-label { font-size: 12px; color: var(--g400); margin-top: 6px; font-family: var(--mono); }
+
+  .stat-grid-light {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--g200);
+    border-radius: 8px; overflow: hidden;
+    margin-bottom: 40px;
+  }
+  .stat-cell-light {
+    padding: 24px 20px;
+    background: var(--g50);
+    border-right: 1px solid var(--g200);
+  }
+  .stat-cell-light:last-child { border-right: none; }
+  .stat-value-light { font-size: 28px; font-weight: 700; color: var(--black); letter-spacing: -0.03em; line-height: 1.1; }
+  .stat-label-light { font-size: 12px; color: var(--g400); margin-top: 6px; font-family: var(--mono); }
+
+  /* ── TWO COL ─────────────────────────────────────────── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 36px; }
+
+  /* ── DATA TABLE ──────────────────────────────────────── */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .data-table th {
+    text-align: left; font-size: 12px; font-weight: 600;
+    color: var(--black); padding: 0 12px 12px;
+    border-bottom: 2px solid var(--black);
+    font-family: var(--mono);
+  }
+  .data-table td { padding: 11px 12px; border-bottom: 1px solid var(--g100); color: var(--g600); vertical-align: top; }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:nth-child(even) td { background: var(--g50); }
+  .data-table td:first-child { color: var(--black); font-weight: 500; }
+  .data-table td.num { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--black); }
+  .data-table th.right, .data-table td.right { text-align: right; }
+
+  /* ── BAR CHART ───────────────────────────────────────── */
+  .bar-row { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--g100); }
+  .bar-row:last-child { border-bottom: none; }
+  .bar-label { font-size: 13px; font-weight: 500; color: var(--black); width: 160px; flex-shrink: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar-track { flex: 1; background: var(--g100); height: 6px; border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--black); border-radius: 3px; transition: width 1.2s cubic-bezier(0.16,1,0.3,1); }
+  .bar-val { font-family: var(--mono); font-size: 12px; color: var(--black); font-weight: 600; width: 56px; text-align: right; flex-shrink: 0; }
+
+  /* ── PROGRESS BAR ────────────────────────────────────── */
+  .prog-row { margin-bottom: 20px; }
+  .prog-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+  .prog-name { font-size: 14px; font-weight: 500; color: var(--black); }
+  .prog-meta { font-family: var(--mono); font-size: 12px; color: var(--g400); }
+  .prog-track { background: var(--g100); height: 8px; border-radius: 4px; overflow: hidden; }
+  .prog-fill { height: 100%; background: var(--black); border-radius: 4px; transition: width 1.4s cubic-bezier(0.16,1,0.3,1); }
+
+  /* ── CARD LIST ───────────────────────────────────────── */
+  .card-list { display: flex; flex-direction: column; gap: 0; }
+  .card-item {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--g100);
+  }
+  .card-item:last-child { border-bottom: none; }
+  .card-name { font-size: 14px; font-weight: 600; color: var(--black); margin-bottom: 4px; }
+  .card-desc { font-size: 13px; color: var(--g600); line-height: 1.5; }
+
+  /* ── INSIGHT BOX ─────────────────────────────────────── */
+  .insight {
+    border-left: 3px solid var(--black);
+    background: var(--g50);
+    padding: 18px 20px;
+    border-radius: 0 6px 6px 0;
+    font-size: 14px; color: var(--g600);
+    line-height: 1.65;
+    margin-top: 32px;
+  }
+  .insight strong { color: var(--black); }
+
+  /* ── COMPARE TABLE ───────────────────────────────────── */
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .compare-table th { text-align: left; font-size: 11px; font-weight: 600; padding: 0 12px 10px; border-bottom: 2px solid var(--black); font-family: var(--mono); color: var(--black); }
+  .compare-table td { padding: 10px 12px; border-bottom: 1px solid var(--g100); color: var(--g600); font-size: 13px; }
+  .compare-table tr:nth-child(even) td { background: var(--g50); }
+  .compare-table td:first-child { color: var(--black); font-weight: 500; }
+  .compare-table td.emea { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--black); }
+  .compare-table td.us { font-family: var(--mono); font-size: 12px; color: var(--g400); }
+
+  /* ── INTERNAL SECTION ────────────────────────────────── */
+  .internal-section {
+    background: var(--black);
+    color: var(--white);
+    padding: 64px 0;
+  }
+  .internal-section .container {}
+  .internal-header { margin-bottom: 40px; }
+  .internal-eyebrow { font-family: var(--mono); font-size: 11px; color: #555; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 10px; }
+  .internal-title { font-size: 28px; font-weight: 700; color: var(--white); letter-spacing: -0.02em; }
+  .internal-sub { font-size: 14px; color: #666; margin-top: 8px; }
+
+  .internal-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .internal-table th { text-align: left; font-size: 11px; font-weight: 600; padding: 0 12px 10px; border-bottom: 2px solid #333; font-family: var(--mono); color: #555; }
+  .internal-table td { padding: 11px 12px; border-bottom: 1px solid #1a1a1a; color: #666; }
+  .internal-table tr:nth-child(even) td { background: #0a0a0a; }
+  .internal-table td:first-child { color: #ccc; font-weight: 500; }
+  .internal-table td.num { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--white); }
+
+  .internal-bar-row { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid #1a1a1a; }
+  .internal-bar-row:last-child { border-bottom: none; }
+  .internal-bar-label { font-size: 13px; font-weight: 500; color: #ccc; width: 150px; flex-shrink: 0; }
+  .internal-bar-track { flex: 1; background: #1a1a1a; height: 6px; border-radius: 3px; overflow: hidden; }
+  .internal-bar-fill { height: 100%; background: var(--white); border-radius: 3px; }
+  .internal-bar-val { font-family: var(--mono); font-size: 12px; color: var(--white); font-weight: 600; width: 48px; text-align: right; flex-shrink: 0; }
+
+  .prog-row-dark { margin-bottom: 20px; }
+  .prog-row-dark .prog-name { color: #ccc; }
+  .prog-row-dark .prog-meta { color: #555; }
+  .prog-row-dark .prog-track { background: #1a1a1a; }
+  .prog-row-dark .prog-fill { background: var(--white); }
+
+  .note-box {
+    border: 1px solid #1f1f1f; background: #0a0a0a;
+    padding: 14px 16px; border-radius: 6px;
+    font-size: 13px; color: #555; margin-top: 24px; line-height: 1.6;
+  }
+  .note-box strong { color: #888; }
+
+  /* ── SECTION COL TITLE ───────────────────────────────── */
+  .col-title { font-size: 15px; font-weight: 600; color: var(--black); margin-bottom: 6px; }
+  .col-sub { font-size: 12px; color: var(--g400); font-family: var(--mono); margin-bottom: 20px; }
+  .col-title-white { font-size: 15px; font-weight: 600; color: var(--white); margin-bottom: 6px; }
+  .col-sub-dark { font-size: 12px; color: #555; font-family: var(--mono); margin-bottom: 20px; }
+
+  /* ── FOOTER ──────────────────────────────────────────── */
+  footer {
+    background: var(--black); color: #444;
+    padding: 28px 0;
+    font-size: 12px; font-family: var(--mono);
+  }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .footer-logo { display: flex; align-items: center; gap: 8px; color: var(--white); font-weight: 600; }
+  .footer-logo svg { width: 16px; height: 16px; fill: var(--white); }
+  .footer-sources { color: #333; max-width: 600px; line-height: 1.6; }
+
+  /* ── ANIMATIONS ──────────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.6s ease both; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+  .delay-4 { animation-delay: 0.4s; }
+
+  /* ── RESPONSIVE ──────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .stat-grid, .stat-grid-light { grid-template-columns: repeat(2, 1fr); }
+    .two-col, .three-col { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 40px; }
+    nav { padding: 0 1rem; }
+    .container { padding: 0 1.25rem; }
+    .section { padding: 48px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <svg viewBox="0 0 76 65"><path d="M37.5274 0L75.0548 65H0L37.5274 0Z"/></svg>
+    Vercel
+  </a>
+  <span class="nav-meta">EMEA Market Intelligence · 2026</span>
+  <span class="nav-tag">Internal</span>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <p class="hero-eyebrow fade-up">Market Intelligence Report</p>
+    <h1 class="fade-up delay-1">EMEA Startup<br>Ecosystem</h1>
+    <p class="hero-sub fade-up delay-2">Funding landscape, key markets, VC activity, founder demographics, government programs — and Vercel sign-up data from the Startups EMEA segment.</p>
+    <div class="hero-chips fade-up delay-3">
+      <span class="chip">35,000+ Startups</span>
+      <span class="chip">130+ Unicorns</span>
+      <span class="chip">$60B+ VC (2023)</span>
+      <span class="chip">5 Tier-1 Hubs</span>
+      <span class="chip">Updated 2026</span>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 01 — OVERVIEW -->
+<div class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <span class="section-title">Ecosystem at a Glance</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-cell"><div class="stat-value">~35,000</div><div class="stat-label">Active Startups</div></div>
+      <div class="stat-cell"><div class="stat-value">130+</div><div class="stat-label">Unicorns</div></div>
+      <div class="stat-cell"><div class="stat-value">$60B+</div><div class="stat-label">VC Deployed (2023)</div></div>
+      <div class="stat-cell"><div class="stat-value">5</div><div class="stat-label">Tier-1 Hubs</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 02 — TOP COUNTRIES -->
+<div class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <span class="section-title">Top Countries by Activity & Funding</span>
+    </div>
+    <div class="two-col">
+      <div>
+        <div class="col-title">Startup Volume</div>
+        <div class="col-sub">Estimated active startups per market</div>
+        <div class="bar-row"><span class="bar-label">🇬🇧 United Kingdom</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-val">~10,000+</span></div>
+        <div class="bar-row"><span class="bar-label">🇩🇪 Germany</span><div class="bar-track"><div class="bar-fill" style="width:70%"></div></div><span class="bar-val">~7,000+</span></div>
+        <div class="bar-row"><span class="bar-label">🇮🇱 Israel</span><div class="bar-track"><div class="bar-fill" style="width:60%"></div></div><span class="bar-val">~6,000+</span></div>
+        <div class="bar-row"><span class="bar-label">🇫🇷 France</span><div class="bar-track"><div class="bar-fill" style="width:55%"></div></div><span class="bar-val">~5,500+</span></div>
+        <div class="bar-row"><span class="bar-label">🇳🇱 Netherlands</span><div class="bar-track"><div class="bar-fill" style="width:30%"></div></div><span class="bar-val">~3,000+</span></div>
+        <div class="insight" style="margin-top:24px"><strong>Why the UK leads:</strong> English-language advantage, EIS/SEIS tax incentives, mature legal infrastructure, and the continent's most liquid exit market. Israel punches above its weight — highest VC per capita globally, driven by Unit 8200 military alumni networks.</div>
+      </div>
+      <div>
+        <div class="col-title">VC Funding Raised 2023</div>
+        <div class="col-sub">Total venture capital deployed by market</div>
+        <div class="bar-row"><span class="bar-label">🇬🇧 United Kingdom</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-val">$15.1B</span></div>
+        <div class="bar-row"><span class="bar-label">🇩🇪 Germany</span><div class="bar-track"><div class="bar-fill" style="width:45%"></div></div><span class="bar-val">$6.8B</span></div>
+        <div class="bar-row"><span class="bar-label">🇫🇷 France</span><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div><span class="bar-val">$6.1B</span></div>
+        <div class="bar-row"><span class="bar-label">🇮🇱 Israel</span><div class="bar-track"><div class="bar-fill" style="width:34%"></div></div><span class="bar-val">$5.2B</span></div>
+        <div class="bar-row"><span class="bar-label">🇸🇪 Sweden</span><div class="bar-track"><div class="bar-fill" style="width:25%"></div></div><span class="bar-val">$3.8B</span></div>
+        <div class="bar-row"><span class="bar-label">🇳🇱 Netherlands</span><div class="bar-track"><div class="bar-fill" style="width:19%"></div></div><span class="bar-val">$2.9B</span></div>
+        <div class="bar-row"><span class="bar-label">🇨🇭 Switzerland</span><div class="bar-track"><div class="bar-fill" style="width:14%"></div></div><span class="bar-val">$2.1B</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 03 — FUNDING BY STAGE -->
+<div class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <span class="section-title">Average Funding by Round — EMEA 2023</span>
+    </div>
+    <table class="data-table">
+      <thead><tr>
+        <th>Stage</th><th>Avg. Round</th><th>Median Valuation</th><th>What It Signals</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>Pre-Seed</td><td class="num">$0.5–1.5M</td><td class="num">$4–8M</td><td>MVP validation, first believers</td></tr>
+        <tr><td>Seed</td><td class="num">$2–5M</td><td class="num">$10–20M</td><td>Early traction, hiring founding team</td></tr>
+        <tr><td>Series A</td><td class="num">$10–20M</td><td class="num">$40–80M</td><td>Proven product-market fit</td></tr>
+        <tr><td>Series B</td><td class="num">$30–60M</td><td class="num">$150–300M</td><td>Scaling GTM and revenue</td></tr>
+        <tr><td>Series C+</td><td class="num">$80–200M+</td><td class="num">$500M–$2B+</td><td>Market dominance, pre-IPO</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- SECTION 04 — INDUSTRIES & VCs -->
+<div class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <span class="section-title">Key Industries & Most Impactful VCs</span>
+    </div>
+    <div class="two-col">
+      <div>
+        <div class="col-title">Top Industries by Investment</div>
+        <div class="col-sub">Where the capital concentrates</div>
+        <div class="card-list">
+          <div class="card-item"><div class="card-name">FinTech</div><div class="card-desc">Revolut, Wise, Klarna — UK & Germany dominate. Largest sector by volume.</div></div>
+          <div class="card-item"><div class="card-name">DeepTech / AI</div><div class="card-desc">Mistral, Wayve, AI21 — UK, France & Israel lead. 36% of 2024 EU VC.</div></div>
+          <div class="card-item"><div class="card-name">HealthTech</div><div class="card-desc">Genomics, telehealth, digital therapeutics. Top sector for female founders.</div></div>
+          <div class="card-item"><div class="card-name">CleanTech</div><div class="card-desc">EU Green Deal driving solar, battery, carbon tech. Was 32% of VC in 2023.</div></div>
+          <div class="card-item"><div class="card-name">SaaS / B2B</div><div class="card-desc">Germany's Mittelstand creates massive enterprise software demand.</div></div>
+          <div class="card-item"><div class="card-name">Mobility</div><div class="card-desc">Lilium, Northvolt, Tier — Berlin & Stockholm as key hubs.</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="col-title">Most Impactful VCs</div>
+        <div class="col-sub">Firms shaping EMEA outcomes</div>
+        <div class="card-list">
+          <div class="card-item"><div class="card-name">Accel</div><div class="card-desc">Spotify, Deliveroo, Supercell — pan-European focus from London.</div></div>
+          <div class="card-item"><div class="card-name">Sequoia Capital</div><div class="card-desc">Global leader with London hub since 2022. Top-tier brand signal for founders.</div></div>
+          <div class="card-item"><div class="card-name">Index Ventures</div><div class="card-desc">Wise, Revolut, King — Geneva/London. Early-stage specialists.</div></div>
+          <div class="card-item"><div class="card-name">HV Capital</div><div class="card-desc">Zalando, FlixBus, Scalable Capital — Germany's top fund.</div></div>
+          <div class="card-item"><div class="card-name">Balderton Capital</div><div class="card-desc">Revolut, Depop, Aircall — London-based growth specialist.</div></div>
+          <div class="card-item"><div class="card-name">83North</div><div class="card-desc">Fiverr, ironSource — Israel/London bridge investor.</div></div>
+          <div class="card-item"><div class="card-name">Dawn Capital</div><div class="card-desc">Mimecast, Neo4j — Europe's top B2B SaaS specialist.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 05 — UNICORNS -->
+<div class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <span class="section-title">Notable Unicorns & Breakout Companies</span>
+    </div>
+    <table class="data-table">
+      <thead><tr>
+        <th>Company</th><th>Country</th><th>Valuation</th><th>What They Do</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>Revolut</td><td>🇬🇧 UK</td><td class="num">$33B</td><td>Neo-bank — 45M+ customers globally</td></tr>
+        <tr><td>Celonis</td><td>🇩🇪 Germany</td><td class="num">$13B</td><td>Process mining & enterprise AI</td></tr>
+        <tr><td>Northvolt</td><td>🇸🇪 Sweden</td><td class="num">$12B</td><td>European EV battery manufacturing</td></tr>
+        <tr><td>Checkout.com</td><td>🇬🇧 UK</td><td class="num">$11B</td><td>Global payments infrastructure</td></tr>
+        <tr><td>Wise</td><td>🇬🇧 UK</td><td class="num">$9B (listed)</td><td>Cross-border payments pioneer</td></tr>
+        <tr><td>Klarna</td><td>🇸🇪 Sweden</td><td class="num">$6.7B</td><td>Buy-now-pay-later — recently profitable</td></tr>
+        <tr><td>Mistral AI</td><td>🇫🇷 France</td><td class="num">$6B</td><td>Leading open-weight LLM company</td></tr>
+        <tr><td>OwnBackup</td><td>🇮🇱 Israel</td><td class="num">$3.5B</td><td>SaaS data protection & recovery</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- SECTION 06 — OUTLOOK -->
+<div class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <span class="section-title">2025 Outlook</span>
+    </div>
+    <div class="two-col">
+      <div>
+        <div class="col-title">Tailwinds</div>
+        <div class="col-sub">Forces accelerating EMEA growth</div>
+        <div class="card-list">
+          <div class="card-item"><div class="card-desc">AI adoption accelerating — EMEA building foundational models, not just applying them. AI startups raised $11B in Europe in 2024.</div></div>
+          <div class="card-item"><div class="card-desc">EU AI Act creating a regulatory moat for compliant European alternatives gaining enterprise trust globally.</div></div>
+          <div class="card-item"><div class="card-desc">Defence tech boom: UK, France, Israel seeing record post-2022 investment as geopolitical tensions rise.</div></div>
+          <div class="card-item"><div class="card-desc">Green transition: €1T+ EU Green Deal driving CleanTech at scale. Was 32% of EU VC in 2023.</div></div>
+          <div class="card-item"><div class="card-desc">Dry powder: top VCs raised 2021–22 megafunds still deploying. VC fundraising rebounded in 2024 with 114 new funds.</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="col-title">Headwinds</div>
+        <div class="col-sub">Friction points holding the ecosystem back</div>
+        <div class="card-list">
+          <div class="card-item"><div class="card-desc">Higher-for-longer rates compressing valuations. EMEA valuations 29–52% lower than US counterparts across all stages.</div></div>
+          <div class="card-item"><div class="card-desc">27 EU jurisdictions create friction — 30% of Series C+ companies relocate HQ outside Europe. US is top destination.</div></div>
+          <div class="card-item"><div class="card-desc">Brain drain: top AI talent attracted to US salaries. UK post-Brexit visa friction compounds the issue.</div></div>
+          <div class="card-item"><div class="card-desc">Thin IPO market: European pensions invest just 0.01% of AUM in VC vs 3× more in the US. $210B gap.</div></div>
+          <div class="card-item"><div class="card-desc">Geopolitical risk disrupting Israeli operations. US AI funding ($47B) now exceeds all EMEA startup funding combined.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 07 — DEMOGRAPHICS, SPEED & POLICY -->
+<div class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <span class="section-title">Ecosystem Depth: Demographics, Speed & Policy</span>
+    </div>
+    <div class="two-col" style="margin-bottom:48px">
+      <div>
+        <div class="col-title">Founder Demographics</div>
+        <div class="col-sub">Who is actually building in EMEA</div>
+        <table class="data-table">
+          <thead><tr><th>Metric</th><th>Figure</th></tr></thead>
+          <tbody>
+            <tr><td>Female-founded % of VC rounds (EU)</td><td class="num">~10%</td></tr>
+            <tr><td>All-women teams % of VC dollars</td><td class="num">3%</td></tr>
+            <tr><td>Mixed-gender teams % of VC dollars</td><td class="num">15%</td></tr>
+            <tr><td>Female founders: median exit time</td><td class="num">7.9 yrs</td></tr>
+            <tr><td>Female-founded deeptech share of women's VC</td><td class="num">33%</td></tr>
+            <tr><td>VC decision-makers who are male (>€50M AUM)</td><td class="num">85%</td></tr>
+            <tr><td>UK/Ireland share of EU female founder VC</td><td class="num">40% (€4B)</td></tr>
+          </tbody>
+        </table>
+        <div class="insight"><strong>The funding gap is structural.</strong> All-women teams received just 3% of VC dollars — unchanged for nearly a decade. Bright spot: female-founded deeptech is growing fastest, capturing 33% of all women's VC in Europe in 2024.</div>
+      </div>
+      <div>
+        <div class="col-title">Time to Series A — EMEA vs US</div>
+        <div class="col-sub">How long it takes to progress through rounds</div>
+        <table class="compare-table">
+          <thead><tr><th>Metric</th><th>EMEA</th><th>US</th></tr></thead>
+          <tbody>
+            <tr><td>Seed → Series A (median)</td><td class="emea">~24 months</td><td class="us">~18 months</td></tr>
+            <tr><td>Series A → Series B (median)</td><td class="emea">~23 months</td><td class="us">~18 months</td></tr>
+            <tr><td>Median seed round size</td><td class="emea">$5.7M</td><td class="us">$11.5M</td></tr>
+            <tr><td>Avg. Series A size (2024)</td><td class="emea">$10.6M</td><td class="us">$15–20M</td></tr>
+            <tr><td>Avg. Series B size (2024)</td><td class="emea">$25.4M</td><td class="us">$40–50M</td></tr>
+            <tr><td>Valuation gap vs US</td><td class="emea">29–52% lower</td><td class="us">—</td></tr>
+            <tr><td>Bridge rounds at Series A (2023)</td><td class="emea">39% of rounds</td><td class="us">~20–25%</td></tr>
+          </tbody>
+        </table>
+        <div class="insight">EMEA founders take <strong>~6 months longer per round</strong> than US peers. The 39% bridge-round rate at Series A in 2023 signals founders actively deferring resets rather than taking down rounds.</div>
+      </div>
+    </div>
+    <div class="two-col">
+      <div>
+        <div class="col-title">Government Programs</div>
+        <div class="col-sub">State-backed capital is a structural EMEA advantage</div>
+        <div class="card-list">
+          <div class="card-item"><div class="card-name">EIC Accelerator (EU)</div><div class="card-desc">€7B total budget 2021–2026. Grants up to €2.5M + equity up to €15M per startup. ~4–7% acceptance rate. 10,000+ ideas submitted since launch. Largest deep-tech funder in Europe.</div></div>
+          <div class="card-item"><div class="card-name">Bpifrance (France)</div><div class="card-desc">€10.5B invested 2013–2023 — ~30% of all French startup capital. Backed 500 startups directly + 180 partner funds raising €32B total. Led Series A & B rounds throughout France in H1 2023.</div></div>
+          <div class="card-item"><div class="card-name">UK Future Fund / EIS/SEIS</div><div class="card-desc">Future Fund deployed £1.1B to 1,190+ startups. EIS & SEIS tax schemes attract £2B+/yr in angel investment — a critical structural subsidy for UK early-stage founders.</div></div>
+          <div class="card-item"><div class="card-name">HTGF (Germany)</div><div class="card-desc">High-Tech Gründerfonds — Europe's most active seed investor. €1.4B+ across 700+ portfolio companies. Focuses on pre-seed DeepTech, industrial tech, and life sciences.</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="col-title">Corporate VC & R&D</div>
+        <div class="col-sub">The quiet force co-investing across EMEA</div>
+        <div class="card-list">
+          <div class="card-item"><div class="card-name">European Investment Fund (EIF)</div><div class="card-desc">EU's largest LP. Committed €7.8B to European VC funds in 2023 alone, multiplying into €40B+ in private co-investment. Structural backstop of the entire ecosystem.</div></div>
+          <div class="card-item"><div class="card-name">Siemens Ventures (Germany)</div><div class="card-desc">CVC arm of Siemens AG. Backs industrial deeptech, energy & smart infra startups. Part of €8B+ Siemens R&D budget driving European spin-out activity.</div></div>
+          <div class="card-item"><div class="card-name">Unilever Ventures (UK)</div><div class="card-desc">Backs beauty, personal care & wellness startups Seed–Series B. $100M+ deployed across 50+ companies. Strategic scouts aligned to Unilever's €2B+ annual R&D budget.</div></div>
+          <div class="card-item"><div class="card-name">SAP.iO (Germany)</div><div class="card-desc">SAP's startup programme. Accelerators in Berlin, Paris & Tel Aviv. Portfolio of 400+ startups integrated into SAP's enterprise customer base worldwide.</div></div>
+          <div class="card-item"><div class="card-name">Qualcomm Ventures EMEA</div><div class="card-desc">Active across UK, Israel & Germany. AI, semiconductors & connectivity focus. Israel programme especially prolific — dozens of AI/chip startups in portfolio.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="insight" style="margin-top:36px">
+      <strong>Government + CVC = EMEA's hidden floor.</strong> The EIC, Bpifrance, HTGF and EIF collectively backstop hundreds of companies that would otherwise fall through the gap between angel money and institutional Series A. This is why early-stage EMEA funding held stable through the 2022–23 downturn while late-stage collapsed.
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 08 — VERCEL INTERNAL -->
+<div class="internal-section">
+  <div class="container">
+    <div class="internal-header">
+      <div class="internal-eyebrow">Internal · Vercel Data</div>
+      <div class="internal-title">Startups EMEA Sign-ups — Jan 1, 2026 to Present</div>
+      <div class="internal-sub">Live segment data from Vercel account sign-ups</div>
+    </div>
+
+    <div class="stat-grid" style="margin-bottom:40px">
+      <div class="stat-cell"><div class="stat-value">7,817</div><div class="stat-label">Total Sign-ups YTD</div></div>
+      <div class="stat-cell"><div class="stat-value">~145/day</div><div class="stat-label">Avg. Daily Sign-ups</div></div>
+      <div class="stat-cell"><div class="stat-value">1,261</div><div class="stat-label">Peak Day (Jan 8)</div></div>
+      <div class="stat-cell"><div class="stat-value">2.4%</div><div class="stat-label">Pro Conversion Rate</div></div>
+    </div>
+
+    <div class="three-col">
+      <!-- Countries -->
+      <div>
+        <div class="col-title-white">Sign-ups by Country</div>
+        <div class="col-sub-dark">Top markets in the segment</div>
+        <div class="internal-bar-row"><span class="internal-bar-label">🇬🇧 United Kingdom</span><div class="internal-bar-track"><div class="internal-bar-fill" style="width:100%"></div></div><span class="internal-bar-val">1,674</span></div>
+        <div class="internal-bar-row"><span class="internal-bar-label">🇩🇪 Germany</span><div class="internal-bar-track"><div class="internal-bar-fill" style="width:45%"></div></div><span class="internal-bar-val">762</span></div>
+        <div class="internal-bar-row"><span class="internal-bar-label">🇫🇷 France</span><div class="internal-bar-track"><div class="internal-bar-fill" style="width:41%"></div></div><span class="internal-bar-val">688</span></div>
+        <div class="internal-bar-row"><span class="internal-bar-label">🇪🇸 Spain</span><div class="internal-bar-track"><div class="internal-bar-fill" style="width:27%"></div></div><span class="internal-bar-val">460</span></div>
+        <div class="internal-bar-row"><span class="internal-bar-label">🇳🇱 Netherlands</span><div class="internal-bar-track"><div class="internal-bar-fill" style="width:26%"></div></div><span class="internal-bar-val">436</span></div>
+        <div class="internal-bar-row"><span class="internal-bar-label">🇮🇹 Italy</span><div class="internal-bar-track"><div class="internal-bar-fill" style="width:16%"></div></div><span class="internal-bar-val">269</span></div>
+        <div class="internal-bar-row"><span class="internal-bar-label">🇦🇪 UAE</span><div class="internal-bar-track"><div class="internal-bar-fill" style="width:14%"></div></div><span class="internal-bar-val">239</span></div>
+      </div>
+
+      <!-- Plan breakdown -->
+      <div>
+        <div class="col-title-white">Billing Plan Mix</div>
+        <div class="col-sub-dark">Of 7,817 total sign-ups</div>
+        <div class="prog-row-dark">
+          <div class="prog-header"><span class="prog-name">Hobby</span><span class="prog-meta">5,997 · 76.7%</span></div>
+          <div class="prog-track"><div class="prog-fill" style="width:76.7%"></div></div>
+        </div>
+        <div class="prog-row-dark">
+          <div class="prog-header"><span class="prog-name">No Plan / Unknown</span><span class="prog-meta">1,629 · 20.8%</span></div>
+          <div class="prog-track"><div class="prog-fill" style="width:20.8%"></div></div>
+        </div>
+        <div class="prog-row-dark">
+          <div class="prog-header"><span class="prog-name">Pro</span><span class="prog-meta">191 · 2.4%</span></div>
+          <div class="prog-track"><div class="prog-fill" style="width:2.4%"></div></div>
+        </div>
+        <div class="note-box" style="margin-top:28px">
+          <strong>Upgrade opportunity:</strong> Only 191 accounts (2.4%) have converted to Pro. With ~540 founder/C-suite contacts in the cohort, a targeted outbound motion could meaningfully move this number.
+        </div>
+      </div>
+
+      <!-- Titles -->
+      <div>
+        <div class="col-title-white">Top Titles (ICP Signal)</div>
+        <div class="col-sub-dark">~40% are founders or C-suite</div>
+        <table class="internal-table">
+          <thead><tr><th>Title</th><th style="text-align:right">Count</th></tr></thead>
+          <tbody>
+            <tr><td>Founder</td><td class="num" style="text-align:right">139</td></tr>
+            <tr><td>Co-Founder</td><td class="num" style="text-align:right">106</td></tr>
+            <tr><td>CEO</td><td class="num" style="text-align:right">93</td></tr>
+            <tr><td>Managing Director</td><td class="num" style="text-align:right">71</td></tr>
+            <tr><td>Chief Executive Officer</td><td class="num" style="text-align:right">66</td></tr>
+            <tr><td>Software Engineer</td><td class="num" style="text-align:right">28</td></tr>
+            <tr><td>CTO</td><td class="num" style="text-align:right">18</td></tr>
+            <tr><td>Full Stack Developer</td><td class="num" style="text-align:right">18</td></tr>
+          </tbody>
+        </table>
+        <div class="note-box" style="margin-top:16px">
+          <strong>Dev-led signal:</strong> SWE + CTO + Full Stack = strong bottom-up adoption pattern typical of Vercel's core ICP.
+        </div>
+      </div>
+    </div>
+
+    <div class="note-box" style="margin-top:32px; border-color:#222">
+      <strong>⚠ Data note:</strong> Jan 8 spike of 1,261 sign-ups in a single day is anomalous — likely a data backfill or campaign event. True daily run-rate excluding this spike is ~118/day.
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <svg viewBox="0 0 76 65"><path d="M37.5274 0L75.0548 65H0L37.5274 0Z"/></svg>
+        Vercel
+      </div>
+      <div class="footer-sources">Sources: Dealroom.co · Crunchbase · Atomico State of European Tech 2023 & 2026 · PitchBook EMEA · Bpifrance · EIC European Commission · Sifted · TechCrunch · Compiled 2026</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Animate bars into view on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const fills = entry.target.querySelectorAll('.bar-fill, .internal-bar-fill, .prog-fill');
+        fills.forEach(el => {
+          const target = el.style.width;
+          el.style.width = '0%';
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => { el.style.width = target; });
+          });
+        });
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.section, .internal-section').forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
